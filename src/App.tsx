@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, Search, X } from "lucide-react"
+﻿import { ArrowUpRight, Files, Search, SearchX, X } from "lucide-react"
 import { useRef, useState, type MouseEvent } from "react"
 import "@fontsource/instrument-serif/latin-400.css"
 import "@fontsource/instrument-serif/latin-400-italic.css"
@@ -23,6 +23,7 @@ function App({ isLibrary }: { isLibrary: boolean }) {
     }),
   })).filter(({ templates }) => templates.length > 0)
   const count = results.reduce((total, { templates }) => total + templates.length, 0)
+  const searching = query.trim().length > 0
 
   function clearSearch() {
     setQuery("")
@@ -74,8 +75,20 @@ function App({ isLibrary }: { isLibrary: boolean }) {
       </header>
 
       <main className="gallery-width gallery-main">
-        <div className="gallery-masthead">
-          <h1>Website <em>templates.</em></h1>
+        <section className="gallery-masthead" aria-labelledby="atlas-heading">
+          <div className="hero-copy">
+            <h1 id="atlas-heading">Find a starting point<br />for <em>your next site.</em></h1>
+            <p>Explore website templates as live sites. Browse the layouts and try the interactions before choosing a design.</p>
+          </div>
+          <div className="atlas-art" aria-hidden="true">
+            <div className="atlas-sheet sheet-back" />
+            <div className="atlas-sheet sheet-middle" />
+            <div className="atlas-sheet sheet-front"><i /><b /><span /></div>
+          </div>
+        </section>
+
+        <div className="catalog-toolbar">
+          <h2>Template collection</h2>
           <div className="gallery-search" role="search">
             <Search size={18} aria-hidden="true" />
             <input
@@ -127,9 +140,14 @@ function App({ isLibrary }: { isLibrary: boolean }) {
             </section>
           ))}
           {count === 0 && (
-            <p className="empty-results">
-              {collections.length === 0 ? "No templates have been added yet." : `No templates match “${query.trim()}”.`}
-            </p>
+            <section className="empty-results" key={searching ? "search" : "catalog"} aria-labelledby="empty-heading">
+              {searching ? <SearchX aria-hidden="true" /> : <Files aria-hidden="true" />}
+              <h3 id="empty-heading">{searching ? "No matching templates" : "The collection is empty"}</h3>
+              <p>{searching
+                ? `No designs match “${query.trim()}”. Try another keyword or clear your search.`
+                : "Published templates will appear here with a preview you can open and explore."}</p>
+              {searching && <button type="button" onClick={clearSearch}>Show all templates</button>}
+            </section>
           )}
         </div>
       </main>

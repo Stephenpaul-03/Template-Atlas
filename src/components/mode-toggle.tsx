@@ -10,7 +10,7 @@ export function ModeToggle() {
 
   return (
     <Button type="button" variant="outline" size="icon" onClick={toggleTheme} aria-label={label} title={label}>
-      <Icon aria-hidden="true" />
+      <Icon key={theme} className="mode-glyph" aria-hidden="true" />
     </Button>
   )
 }
