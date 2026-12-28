@@ -1,0 +1,11 @@
+{
+  "id": "doodles",
+  "title": "Doodles",
+  "mood": "Playful & personal",
+  "description": "A scrapbook of projects, pictures, and little things that make you, you.",
+  "build": {
+    "source": ".",
+    "content": "portfolio.json",
+    "fonts": []
+  }
+}
