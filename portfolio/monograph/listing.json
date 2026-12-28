@@ -1,0 +1,14 @@
+{
+  "id": "monograph",
+  "title": "Monograph",
+  "mood": "Minimal & editorial",
+  "description": "Bold type and a clean grid that give your work room to speak.",
+  "build": {
+    "source": "src",
+    "content": "content.json",
+    "fonts": [
+      "instrument-sans",
+      "space-grotesk"
+    ]
+  }
+}
