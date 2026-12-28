@@ -1,3 +1,19 @@
+/* Embed the two headline faces in the stylesheet so the first reveal uses their final metrics. */
+@font-face {
+  font-family:'Instrument Serif';
+  font-style:normal;
+  font-weight:400;
+  font-display:block;
+  src:url('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?inline') format('woff2');
+}
+@font-face {
+  font-family:'Instrument Serif';
+  font-style:italic;
+  font-weight:400;
+  font-display:block;
+  src:url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?inline') format('woff2');
+}
+
 .showcase {
   display:grid;
   grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);

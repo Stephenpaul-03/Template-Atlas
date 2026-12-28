@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, House, FolderOpen, Search, SearchX } from 'lucide-react'
-import '@fontsource/instrument-serif/latin-400.css'
-import '@fontsource/instrument-serif/latin-400-italic.css'
 import '@fontsource-variable/dm-sans'
 import { ThemeProvider } from './components/theme-provider'
 import { ModeToggle } from './components/mode-toggle'
