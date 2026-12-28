@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { globalIgnores } from 'eslint/config'
 
 export default tseslint.config([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'portfolio/**', 'public/portfolios/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -34,3 +34,4 @@ export default tseslint.config([
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])
+

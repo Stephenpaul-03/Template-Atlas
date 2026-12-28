@@ -1,0 +1,20 @@
+﻿.portfolio-window { position:fixed; inset:0; background:var(--paper); }
+.portfolio-window > iframe { display:block; width:100%; height:100%; border:0; background:white; }
+.window-loading { display:grid; place-content:center; height:100%; gap:12px; }
+.window-tools { position:absolute; right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); max-width:calc(100% - 24px); display:grid; gap:6px; justify-items:end; pointer-events:none; }
+.window-tools > * { pointer-events:auto; }
+.tool-dock,.edit-hint,.tool-status,.field-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 3px 18px #12291e24; }
+.tool-dock,.tool-dock a,.tool-dock button,.field-card header { display:flex; align-items:center; }
+.tool-dock { padding:5px; gap:3px; border-radius:12px; max-width:100%; flex-wrap:wrap; }
+.tool-dock b { font-size:13px; padding:0 8px 0 2px; border-right:1px solid var(--line); }
+.tool-dock a,.tool-dock button,.field-card button { padding:8px; gap:6px; border-radius:7px; font-size:13px; font-weight:600; min-height:36px; }
+.tool-dock a:hover,.tool-dock button:hover { background:var(--line); }
+.window-tools .tool-primary { background:#22553e; color:white; }
+.window-tools .tool-primary:hover { background:#163b2b; }
+.edit-hint,.tool-status { margin:0; border-radius:8px; font-size:12px; padding:6px 10px; }
+.field-card { width:min(360px,100%); max-height:64dvh; overflow:auto; padding:16px; border-radius:12px; }
+.field-card header { justify-content:space-between; }
+.field-card label { display:block; margin:8px 0; font-size:13px; }
+.field-card :is(input,select,textarea) { display:block; width:100%; border:1px solid var(--line); border-radius:5px; padding:7px; margin:4px 0 8px; background:var(--paper); color:var(--ink); font-size:14px; }
+@media(max-width:500px) { .tool-dock b { display:none; } .tool-dock { gap:1px; } }
+.tool-dock .dock-handle { cursor:grab; touch-action:none; user-select:none; color:var(--muted); } .tool-dock .dock-handle:active { cursor:grabbing; } .window-tools { width:max-content; }
