@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The gallery runs with or without portfolio templates installed. A fresh checkout shows the empty homepage showcase and collection until you add a template.
+Open the local URL printed by Vite. The gallery picks up the templates included in your checkout. If there are no templates, the homepage and collection show their empty states.
 
 | Command | Purpose |
 | --- | --- |
@@ -46,6 +46,13 @@ Atlas discovers templates from `portfolio/*/listing.json`. Each listing supplies
 Store gallery thumbnails in `public/previews/`. For each template ID, provide these four JPEGs in desktop and mobile sizes — `<id>.jpg`, `<id>-dark.jpg`, `<id>-mobile.jpg`, and `<id>-mobile-dark.jpg`.
 
 Edit [portfolio-lineups.json](src/portfolio-lineups.json) to curate the homepage. The `hero` array sets the showcase order. The `homepage` array selects up to four installed templates for the featured grid. The searchable **Collection** page includes every installed template, including those outside both lineups.
+
+## Contribute a template
+
+1. Start from the latest `main` and create a branch named after your template. For example, for a template called Fieldnotes, run `git switch -c fieldnotes`.
+2. Build the template in `portfolio/<id>/`. Include its listing, editable content, source files, and license. Add the four gallery previews described above.
+3. Run `npm run build` and open the result with `npm run preview`. Try the template from the collection, edit a detail, and check the exported website.
+4. Commit your template and previews, push the branch, and open a pull request against `main`. Keep each pull request focused on one template. The maintainer reviews the pull request and squash-merges it into `main`.
 
 ## Deploy the gallery
 
