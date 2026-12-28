@@ -135,7 +135,7 @@ html { scroll-padding-top: 84px; }
 .footer-maker h2 { margin:0 0 8px; font-size:15px; font-weight:650; }
 .maker-name { margin:0; font:400 clamp(42px,5vw,72px)/1 'Instrument Serif',Georgia,serif; letter-spacing:-.04em; }
 .maker-story { margin:14px 0 0; font-size:15px; line-height:1.65; }
-.footer-columns { display:flex; gap:clamp(32px,5vw,90px); }
+.footer-columns { display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,90px); }
 .footer-columns h2 { font-size:15px; font-weight:700; margin-bottom:10px; }
 .footer-columns a { display:flex; align-items:center; gap:3px; width:fit-content; padding:4px 0; font-size:14px; }
 .atlas-footer a:hover { text-decoration:underline; text-underline-offset:3px; }

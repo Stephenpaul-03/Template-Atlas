@@ -163,6 +163,11 @@ function App({isLibrary}:{isLibrary:boolean}){
       <nav aria-label="Footer" className="footer-columns">
         <div ref={revealOnEntry}><h2>Template Atlas</h2><a href={collectionURL}>All portfolios</a><a href={guideURL} onClick={navigate}>How it works</a></div>
         <div ref={revealOnEntry}><h2>On GitHub</h2><a href="https://github.com/Stephenpaul-03">My profile <ArrowUpRight size={13}/></a><a href="https://github.com/Stephenpaul-03/Template-Atlas">Project source <ArrowUpRight size={13}/></a></div>
+        <div ref={revealOnEntry}><h2>Legal</h2>
+          <a href="https://stephenpaul-03.github.io/Zero/pages/template-atlas/privacy-policy/">Privacy Policy</a>
+          <a href="https://stephenpaul-03.github.io/Zero/pages/template-atlas/terms-and-conditions/">Terms and Conditions</a>
+          <a href="https://stephenpaul-03.github.io/Zero/pages/template-atlas/data-handling/">Data Handling</a>
+        </div>
       </nav>
     </div>
     <div className="wrap footer-baseline"><small ref={revealOnEntry}>&copy; {new Date().getFullYear()} Stephen Paul</small><a ref={revealOnEntry} href="#">Back to top &uarr;</a></div>
