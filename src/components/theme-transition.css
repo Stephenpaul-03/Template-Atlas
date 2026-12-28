@@ -1,0 +1,6 @@
+:root { --theme-fade:280ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-changing, html.theme-changing :where(body,main,header,nav,section,article,aside,footer,div,button,a,input,p,span,h1,h2,h3,li,select,textarea) {
+    transition: background-color var(--theme-fade), color 240ms ease, border-color 280ms ease, box-shadow 280ms ease !important;
+  }
+}

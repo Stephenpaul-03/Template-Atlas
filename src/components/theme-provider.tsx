@@ -1,4 +1,6 @@
-﻿import { createContext, useContext, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react"
+
+import "./theme-transition.css"
 
 type Theme = "dark" | "light"
 
@@ -31,8 +33,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = choice ?? deviceTheme
 
   useLayoutEffect(() => {
+    const root = document.documentElement
+    const switching = !root.classList.contains(theme)
+    if (switching) root.classList.add("theme-changing")
+    root.style.colorScheme = theme
     document.documentElement.classList.toggle("dark", theme === "dark")
     document.documentElement.classList.toggle("light", theme === "light")
+    const timer = window.setTimeout(() => root.classList.remove("theme-changing"), 320)
+    return () => { window.clearTimeout(timer); root.classList.remove("theme-changing") }
   }, [theme])
 
   useEffect(() => {
@@ -40,8 +48,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       if (event.persisted) setChoice(readChoice())
     }
 
+    function syncStorage(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) setChoice(readChoice())
+    }
+    window.addEventListener("storage", syncStorage)
     window.addEventListener("pageshow", syncChoice)
-    return () => window.removeEventListener("pageshow", syncChoice)
+    return () => { window.removeEventListener("storage", syncStorage); window.removeEventListener("pageshow", syncChoice) }
   }, [])
 
   function toggleTheme() {
