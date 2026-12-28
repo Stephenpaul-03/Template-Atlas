@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
+import { packageProject } from './package-project.mjs'
 
 // Standalone portfolios also need their icons when opened offline.
 const icons = await Promise.all(['light','dark'].map(async theme => {
@@ -43,8 +44,9 @@ for (const manifest of globSync('portfolio/*/listing.json')) {
   const document = await readFile(path.join(root, 'index.html'),'utf8')
   const license = await readFile(path.join(root,'LICENSE'),'utf8')
   const themeScript = await readFile('src/theme-first-paint.js','utf8')
-  const html = document.replace('<head>', () => '<head><script>'+themeScript+'</script>').replace(/<link\b[^>]*>|<noscript>\s*<\/noscript>/gs,'')
-    .replace('</head>', () => icons.join('')+'<style>'+css+'</style></head>')
+  const projectHtml = document.replace('<head>', () => '<head><script>'+themeScript+'</script>').replace(/<link\b[^>]*>|<noscript>\s*<\/noscript>/gs,'')
+    .replace('</head>', () => icons.join('')+'</head>')
+  const html = projectHtml.replace('</head>', () => '<style>'+css+'</style></head>')
     .replace(/<script type="module"[^>]*><\/script>/, () =>
       '<script type="application/json" id="portfolio-data">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>\n<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
   const out = path.resolve('public/portfolios',id)
@@ -54,4 +56,5 @@ for (const manifest of globSync('portfolio/*/listing.json')) {
   for (const font of settings.fonts ?? []) {
     await writeFile(path.join(out,'LICENSE.txt'), '\n'+await readFile('node_modules/@fontsource-variable/'+font+'/LICENSE','utf8'), {flag:'a'})
   }
+  await packageProject({ id, root, settings, out, projectHtml })
 }

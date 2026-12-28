@@ -16,6 +16,7 @@ Atlas saves each template's draft in the browser you used to edit it. Download a
 | --- | --- |
 | `website/index.html` | Your finished portfolio. Open it locally to check it before publishing. |
 | `website/LICENSE.txt` | The license information distributed with the template. |
+| `react-project/` | The editable React and TypeScript project with your content, assets, and build configuration. Follow its README to run it locally or build a new version. |
 | `content.json` | A backup of your personalized content. |
 | `1 - Publish it yourself.txt` | Step-by-step instructions for publishing the `website` folder with Netlify Drop. |
 | `2 - Publish with AI.txt` | A ready-to-use prompt for an AI assistant to guide you through publishing. |

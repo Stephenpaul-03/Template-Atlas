@@ -129,7 +129,7 @@ export function Studio({design,root,editing}:{design:Design;root:string;editing:
     setBusy(true)
     try {
       await downloadSite(design,html,personalize(defaults,changesRef.current),folder)
-      setStatus('ZIP downloaded with both publishing guides.')
+      setStatus('ZIP downloaded with your website, React project, and publishing guides.')
     } catch { setStatus('Download failed. Please try again.') }
     finally { setBusy(false) }
   }
