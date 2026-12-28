@@ -1,23 +1,56 @@
 # Template Atlas
 
-A gallery for optional portfolio templates. Visitors can explore an installed portfolio, edit its content, upload pictures or a PDF résumé, and download the finished website. Drafts stay in the current browser.
+Template Atlas helps you turn a portfolio design into a personal website. Browse the collection, try a design at full size, and edit your details right on the page. When you're ready to share it, download a website you can publish yourself. You can do all of this in your browser, without an account or a code editor.
 
-## Run locally
+## Make a portfolio
+
+1. Open **Collection**, search for a template, and select it to explore the full-window preview.
+2. Choose **Make it mine**. Double-click editable text to change it, or tap it once on a touch screen. Open **Site details** in the toolbar to update links, replace images, or upload a PDF résumé where the template supports one.
+3. Choose **Preview** to check your changes. Return to the editor and select **Download ZIP** when you're happy with the result.
+
+Atlas saves each template's draft in the browser you used to edit it. Download a copy before clearing your browser data or moving to another device.
+
+### What's in the download?
+
+| File | What it's for |
+| --- | --- |
+| `website/index.html` | Your finished portfolio. Open it locally to check it before publishing. |
+| `website/LICENSE.txt` | The license information distributed with the template. |
+| `content.json` | A backup of your personalized content. |
+| `1 - Publish it yourself.txt` | Step-by-step instructions for publishing the `website` folder with Netlify Drop. |
+| `2 - Publish with AI.txt` | A ready-to-use prompt for an AI assistant to guide you through publishing. |
+
+Only the `website` folder needs to go online. The exported portfolio is ready to host without a build step.
+
+## Run Atlas locally
+
+Atlas is a React and TypeScript app built with Vite. Use Node.js 24 and npm to match the deployment workflow. From the repository root, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Build
+Open the local URL printed by Vite. The gallery runs with or without portfolio templates installed. A fresh checkout shows the empty homepage showcase and collection until you add a template.
 
-```sh
-npm run lint
-npm run build
-npm run preview
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with ESLint. |
+| `npm run build` | Compile installed portfolios, type-check the app, and create the production site in `dist/`. |
+| `npm run preview` | Serve the production build locally for a final check. |
 
-The gallery and build script discover installed templates through `portfolio/*/listing.json`. With no listings, the homepage and collection show their empty states. The predev and prebuild scripts compile the installed sources into standalone pages under `public/portfolios/`. Re-run the script after changing a portfolio source. Publish `dist/` to a static host. The full searchable collection lives at `/templates/`. Edit `src/portfolio-lineups.json` to choose the homepage content. The `hero` and `homepage` arrays each list template IDs in display order. The homepage grid shows up to four entries.
+## Manage the collection
 
-The editor reads each original design’s content structure from its compiled page. The ZIP includes the ready-to-host website, its license, a JSON copy of the edited content, a manual publishing guide, and an AI-assisted publishing guide.
+Atlas discovers templates from `portfolio/*/listing.json`. Each listing supplies the template's ID, title, mood, description, and build settings. Starting the dev server or building the gallery also compiles each installed portfolio into `public/portfolios/<id>/`. Restart the dev server after editing a portfolio's source to regenerate its preview page. The [portfolio build script](scripts/build-portfolios.mjs) defines the expected source layout.
 
+Store gallery thumbnails in `public/previews/`. For each template ID, provide these four JPEGs in desktop and mobile sizes — `<id>.jpg`, `<id>-dark.jpg`, `<id>-mobile.jpg`, and `<id>-mobile-dark.jpg`.
+
+Edit [portfolio-lineups.json](src/portfolio-lineups.json) to curate the homepage. The `hero` array sets the showcase order. The `homepage` array selects up to four installed templates for the featured grid. The searchable **Collection** page includes every installed template, including those outside both lineups.
+
+## Deploy the gallery
+
+To publish Atlas itself, set the repository's **Settings → Pages → Source** to **GitHub Actions**. Open **Actions → Redeploy Template Atlas → Run workflow**, select `main`, and confirm. The workflow builds the selected revision and publishes `dist/` to GitHub Pages. Deployment is triggered manually. [Open the deployment workflow](https://github.com/Stephenpaul-03/Template-Atlas/actions/workflows/redeploy.yml)
+
+## License
+
+Template Atlas is available under the [MIT License](LICENSE). Each downloaded portfolio includes its own license information in `website/LICENSE.txt`.
